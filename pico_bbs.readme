@@ -1,9 +1,11 @@
 ### PICO BBS Bulletin Board System ###
 
 The Pico BBS is a small, easy to use bulletin board
-that can be connected vai serial port to a radio TNC,
-an LoRa serial port, a multi-user computer or am ethernet
-to serial port converter and given an IP address.
+that can be connected via serial port to a radio TNC,
+a LoRa serial port, a multi-user computer or am ethernet
+to serial port adapter and given an IP address. The purpose
+is to allow file trtansfers and message traffic between
+users using a radio or other slow-speed serial device.
 
 This file is geared toward the end user. Another document 
 covers the setup and administration of the BBS.
@@ -12,17 +14,18 @@ As an end user, you will need a login name and password.
 Both of these are assigned by the administrator.
 
 Your password can be changed multiple times, but
-your user name is fixed once assigned. 
+your user name is fixed once assigned. All message
+traffic is indexed to your user name.
 
 You will need a terminal program on your computer
 to connect to the BBS. On a *nix box, minicom works well.
-On Windows you can use Putty, windows terminal, TereTerrm, 
+On Windows you can use Putty, windows terminal, TereTerm, 
 Mintty and others. 
 
 You will need to set Local Echo. 
 Set your baud rate to what ever terminal device you connect to.
 
-When you connect you will see a sign-on message then asked for 
+When you connect you will see a sign-on message, and be asked for 
 your User Name. Enter that, hit the enter key, and at the prompt
 type in your supplied password. Example:
 
@@ -77,7 +80,7 @@ BBS Ready> files
 BBS Ready> 
 
 The above listing shows the file size in bytes, 
-filetype (rw = read/write) anf the filename and extension.
+filetype (rw = read/write) and the filename and extension.
 For the third file down, test, notice there is no extension.
 
 You can view the contents of text files (prog1.bas, test.c
@@ -99,13 +102,12 @@ drive by using the 'download' command.
 
 BBS Ready> download prog1.bas
 
-This will start a download using the YNMODEM protocol
+This will start a download using the YMODEM protocol
 Only YMODEM is supported. Both XMODEM and ZMODEM
 are NOT supported.
 
 After you start the download process, run the commands 
 on your terminal program needed for YMODEM downloads.
-
 
 You can also copy a file from your computers drive to
 this server using the 'upload' command.
