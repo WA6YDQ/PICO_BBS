@@ -1,0 +1,280 @@
+### PICO BBS Bulletin Board System ###
+
+The Pico BBS is a small, easy to use bulletin board
+that can be connected vai serial port to a radio TNC,
+an LoRa serial port, a multi-user computer or am ethernet
+to serial port converter and given an IP address.
+
+This file is geared toward the end user. Another document 
+covers the setup and administration of the BBS.
+
+As an end user, you will need a login name and password.
+Both of these are assigned by the administrator.
+
+Your password can be changed multiple times, but
+your user name is fixed once assigned. 
+
+You will need a terminal program on your computer
+to connect to the BBS. On a *nix box, minicom works well.
+On Windows you can use Putty, windows terminal, TereTerrm, 
+Mintty and others. 
+
+You will need to set Local Echo. 
+Set your baud rate to what ever terminal device you connect to.
+
+When you connect you will see a sign-on message then asked for 
+your User Name. Enter that, hit the enter key, and at the prompt
+type in your supplied password. Example:
+
+PICO BBS ver 0.4
+Current Date/Time: 2026-12-23 16:17:17
+### NOTE! ###
+Be sure to enable Local Echo on
+your terminal program!
+
+User Name: kurt
+Password: kurt
+Welcome kurt!
+
+Type 'help' for a command summary.
+Type 'bye' to end session and log off.
+
+Message of the day:
+The system is running normally.
+Any system questions can be directed to user admin.
+
+
+BBS Ready> 
+
+
+
+
+
+###################
+### File Server ###
+###################
+
+This BBS acts as a file server allowing you to
+upload and download files to and from your connected
+computer. 
+
+There are 4 commands dealing with files:
+files, type, upload, download.
+
+All uploaded and downloaded files are kept under one
+directory.
+
+To view the files on this system use the 'files' command.
+
+BBS Ready> files
+000156  rw prog1.bas   
+000050  rw prog1.readme
+016000  rw test        
+019468  rw basic8k40.hex
+000216  rw test.c      
+040878  rw asm80.c     
+
+BBS Ready> 
+
+The above listing shows the file size in bytes, 
+filetype (rw = read/write) anf the filename and extension.
+For the third file down, test, notice there is no extension.
+
+You can view the contents of text files (prog1.bas, test.c
+are examples) by using the 'type' command:
+
+BBS Ready> type prog1.bas
+10 rem this is a test program
+20 print "Starting Program"
+30 for n = 1 to 25
+40 print n, n*n
+50 next n
+60 print "Program Done"
+70 rem end of program
+99 end
+BBS Ready> 
+
+You can copy a file from the file server to your local
+drive by using the 'download' command.
+
+BBS Ready> download prog1.bas
+
+This will start a download using the YNMODEM protocol
+Only YMODEM is supported. Both XMODEM and ZMODEM
+are NOT supported.
+
+After you start the download process, run the commands 
+on your terminal program needed for YMODEM downloads.
+
+
+You can also copy a file from your computers drive to
+this server using the 'upload' command.
+
+BBS Ready> upload prog2.bas
+
+This will start a YMODEM process to upload a file to 
+the server. You then run the commands on your terminal
+program to upload a file.
+
+For both uploads and downloads a file name needs to be supplied.
+
+When the upload is completed you can verify it worked
+by typing the 'files' command. Your newly uploaded
+file will be listed along with the others.
+
+Depending on the speed of the transmission medium, 
+both uploads and downloads can take a very long time.
+While there is no proctical limit to the file size, 
+it's best to keep them small.
+
+When downloading an executable type of file, the execution bit 
+typically is not enabled. You will need to set that on
+your end after downloading. 
+
+For a *nix machine, that would be: 
+	chmod +x filename
+	
+
+
+
+########################
+### Mailbox Messages ###
+########################
+
+You have the ability to create messages for BBS users, 
+list your mailbox displaying messages addressed to you, 
+and reading your messages.
+
+Messages on this BBS are encrypted on creation. Only the 
+logged-in recipient can view the messages once sent.
+
+Commands are new, list and read.
+
+Two special recipients are 'all' and 'admin'.
+Messages addressed to 'all' can be read by everyone and
+are used just for that: a message that everyone should 
+check on a regular basis.
+
+Messages addressed to 'admin' are to ask system related 
+questions, to have a password changed, etc.
+
+--------------------------------------------------------
+
+
+### Creating a New Message ###
+
+To create a message for a user type 'new' username
+	new fred101
+	
+The username must already exist withing the system.
+You will get a prompt:
+	Enter message, type .x on empty line to stop entry:
+	1953>
+
+The number before the prompt is the number of characters
+remaining. Each message has a maximum size of 2000 characters.
+The message header takes (appromimately) 47 bytes hence
+the size difference. The header size is different for each message.
+
+At the prompt type in your message. If you make a mistake
+hit the backspace key on your keyboard to delete, then retype. 
+Once you hit the enter key the line is fixed. At the prompt, 
+type in your line of text. Hitting enter at the start of a 
+line inserts a blank line.
+
+When your message is complete, type '.x' at the start 
+of a blank line. This tells the text editor that you are
+done entering the message. 
+
+Your message will be encrypted and send to the destination
+users mailbox.
+
+You will then be returned to the command prompt. 
+
+You can create messages to youself by using your log-in
+name as the message username.
+
+Once a message is created, only the recipient can view it
+as the encryption is based on the recipients login credentials.
+
+BBS Ready> new kurt
+Enter message, type .x on empty line to stop entry:
+1953> this is a test message
+1930> end of message
+1915> .x
+Message Sent.
+BBS Ready> 
+
+-------------------------------------------------------
+
+### Listing Your Mailbox ###
+
+To view messages in your mailbox, use the 'list' command:
+	list
+	
+If you have any messages, they will be displayed:
+BBS Ready> list
+kurt_202612230922293    kurt_202612230923650    kurt_202612230924821    
+BBS Ready>
+
+The message format is:
+name_yyyymmddhhmmrrr
+
+where name is the recipients login name followed by an underscore
+yyyymmddhhmm is the message creation date 
+yyyy is the 4 digit year
+mm is the 2 digit month 
+dd is the 2 digit calendar day
+hh is the 2 digit hour (24 hour time)
+mm is the 2 digit minute 
+and rrr is a 3 digit random number (needed if multiple messages
+are created within the same minute).
+
+------------------------------------------------------------
+
+### Reading Your Messages ###
+
+To read a message, first use the 'list' command to see the message ID
+of your messages. 
+BBS Ready> list
+kurt_202612230922293    kurt_202612230923650    kurt_202612230924821
+
+Then type 'read' message id:
+BBS Ready> read kurt_202612230922293
+
+--- Message Follows ---
+Message from kurt created on 2026-12-23 09:22
+this is a test message
+end of message
+
+--- End of Message ---
+Delete Message kurt_202612230922293 (y/n)? n
+BBS Ready>
+
+After viewing the message, you will be asked if you want to
+delete the message. Answer 'y' (yes) or 'n' (no).
+If you answered 'y' the message will be deleted from the BBS server.
+Otherwise the message will stay in your mailbox.
+
+----------------------------------------------------------
+
+
+### Messages For ALL Users ###
+
+Messages can be created for all users to view. 
+Address your new message to user 'all':
+	new all
+	
+To view messages addressed to all, log in
+as user 'all' password 'all'.
+
+As user all, use the 'read' command as usual:
+	read all_nnnnnn
+	
+Note that as user all, you can not delete messages,
+or create new messages. The account for user all
+is read only. In addition, user 'all' can not
+upload or download files.
+
+
+
