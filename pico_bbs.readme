@@ -10,6 +10,10 @@ users using a radio or other slow-speed serial device.
 This file is geared toward the end user. Another document 
 covers the setup and administration of the BBS.
 
+There are several commands available. If you need, type 
+'help' for a short listing of the commands. If you need
+a more detailed command list, type 'helplong'.
+
 As an end user, you will need a login name and password.
 Both of these are assigned by the administrator.
 
@@ -50,6 +54,10 @@ Any system questions can be directed to user admin.
 BBS Ready> 
 
 
+When you are through for this session, log off of the 
+bbs with the 'bye' command. If you do not log out, and 
+just leave, the next person to connect will be inserted 
+into your session with full access to your data.
 
 
 
