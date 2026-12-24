@@ -4,7 +4,7 @@ The Pico BBS is a small, easy to use bulletin board
 that can be connected via serial port to a radio TNC,
 a LoRa serial port, a multi-user computer or am ethernet
 to serial port adapter and given an IP address. The purpose
-is to allow file trtansfers and message traffic between
+is to allow file transfers and message traffic between
 users using a radio or other slow-speed serial device.
 
 This file is geared toward the end user. Another document 
@@ -26,7 +26,7 @@ to connect to the BBS. On a *nix box, minicom works well.
 On Windows you can use Putty, windows terminal, TereTerm, 
 Mintty and others. 
 
-You will need to set Local Echo. 
+You will need to set Local Echo on your terminal program.
 Set your baud rate to what ever terminal device you connect to.
 
 When you connect you will see a sign-on message, and be asked for 
@@ -191,7 +191,7 @@ remaining. Each message has a maximum size of 2000 characters.
 The message header takes (appromimately) 47 bytes hence
 the size difference. The header size is different for each message.
 
-For each line, this number will decrease until it reaches 0.
+For each added line, this number will decrease until it reaches 0.
 
 At the prompt, type in your message. If you make a mistake
 hit the backspace key on your keyboard to delete, then retype. 
