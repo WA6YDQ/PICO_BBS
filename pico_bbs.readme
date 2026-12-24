@@ -160,15 +160,20 @@ check on a regular basis.
 Messages addressed to 'admin' are to ask system related 
 questions, to have a password changed, etc.
 
+Note that even though the message is encrypted as saved
+if you are talking to the BBS over an open radio channel
+the message is being send in the clear and can be viewed
+by anyone monitoring the channel. 
+
 --------------------------------------------------------
 
 
 ### Creating a New Message ###
 
-To create a message for a user type 'new' username
+To create a message for a user type 'new' username.
 	new fred101
 	
-The username must already exist withing the system.
+The username must already exist within the system.
 You will get a prompt:
 	Enter message, type .x on empty line to stop entry:
 	1953>
@@ -178,7 +183,9 @@ remaining. Each message has a maximum size of 2000 characters.
 The message header takes (appromimately) 47 bytes hence
 the size difference. The header size is different for each message.
 
-At the prompt type in your message. If you make a mistake
+For each line, this number will decrease until it reaches 0.
+
+At the prompt, type in your message. If you make a mistake
 hit the backspace key on your keyboard to delete, then retype. 
 Once you hit the enter key the line is fixed. At the prompt, 
 type in your line of text. Hitting enter at the start of a 
@@ -188,7 +195,7 @@ When your message is complete, type '.x' at the start
 of a blank line. This tells the text editor that you are
 done entering the message. 
 
-Your message will be encrypted and send to the destination
+Your message will be encrypted and sent to the destination
 users mailbox.
 
 You will then be returned to the command prompt. 
@@ -232,6 +239,7 @@ mm is the 2 digit minute
 and rrr is a 3 digit random number (needed if multiple messages
 are created within the same minute).
 
+
 ------------------------------------------------------------
 
 ### Reading Your Messages ###
@@ -257,6 +265,9 @@ After viewing the message, you will be asked if you want to
 delete the message. Answer 'y' (yes) or 'n' (no).
 If you answered 'y' the message will be deleted from the BBS server.
 Otherwise the message will stay in your mailbox.
+
+Typing in a long message ID can sometimes result in mistakes.
+Copy/Paste works well here.
 
 ----------------------------------------------------------
 
