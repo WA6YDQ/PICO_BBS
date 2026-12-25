@@ -1,5 +1,10 @@
 Pico BBS is a bulletin board system for the Raspberry Pi Pico 2. 
 
+Pico BBS is a physically small, lightweight BBS that can be deployed anywhere
+you need a message mailbox and file server connected to a serial port
+device such as a radio tnc, LoRa transceiver, ethernet to serial port
+adapter or other serial device. Messages and files are saved to the SD card.
+
 Connecting a serial port device to the Pico's uart pins allows 
 users to upload and download files saved to a connected SD card,
 send messages to other users and a user 'all' which everyone can
@@ -15,11 +20,6 @@ based on the users credentials.
 
 Uploads and downloads use the YMODEM transfer protocol. The only limit
 to file sizes are the size of the SD card and serial port transmission speed.
-
-Pico BBS is a physically small, lightweight BBS that can be deployed anywhere
-you need a message mailbox and file server connected to a serial port
-device such as a radio tnc, LoRa transceiver, ethernet to serial port
-adapter or other serial device. Messages and files are saved to the SD card.
 
 There are two files here describing BBS operation: pico_bbs.readme for the end
 user, and pico_bbs.admin for the bbs system administrator.
