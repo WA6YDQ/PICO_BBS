@@ -1,0 +1,274 @@
+This is the readme document for system administrators 
+for the Pico BBS.
+
+This software turns a Pi Pico 2 into a serial port based BBS.
+It does not run on a Pico 1 due to hardware issues on the Pico 1.
+
+
+
+######################
+### Hardware Setup ###
+######################
+
+See the schematic in this repository. You will need to solder an SD
+card adapter to the Pico. To use the uart serial port you will need
+to solder an RS-232 adapter to the uart pins. Uhen using a usb cable
+to connect to the usb serial port, the Pico will be powered up from
+the usb cable. The rest of the time external 5 volts DC will need 
+to provided. Again, see the schematic. 
+
+
+############################
+### Programming the Pico ###
+############################
+To load the software onto your Pico 2 press and hold the BOOT
+button on the pico. Now plug the usb cable connected to the 
+Pico 2 into your PC. Release the BOOT button. After a second 
+of two you will see a window pop up with 2 files: INDEX.HTM
+and INFO_UF2.TXT. Click and drag the PICO_BBS.uf2 file from your
+computer into this window. You may need to hold the file over 
+the pop up window for a second or more if it doesn't accept it.
+
+After dropping it the Pico 2 will load the program into it's 
+flash. This may take a few seconds depending on the program size.
+
+After the flash is programmed, the pop-up window will go away.
+
+At this point, the BBS program is running. Start a terminal program
+on your computer. If using Windows, you can use Putty, Windows Terminal
+or another of your choice. If using *nix, minicom works well.
+
+Set your terminal parameters to 8N1 Baud Rate 115200 bps. On a 
+*nix box, /dev/ttyACM0 is the device. On Windows, you will likely
+need the Device Manager to find your serial port. Make sure
+your terminal program has Local Echo enabled. This is needed if you
+want to see what you type.
+
+
+##################
+### Quickstart ###
+##################
+
+Make sure your terminal program has Local Echo enabled! Make sure there is
+am SD card connected to the Pico.
+
+Once programmed, and with a terminal program set up and a usb 
+cable connected between the Pico and your computer you will be asked 
+for the date and time. Enter those. After pressing enter after
+entering the minutes you will see the sign on screen. User Name
+is 'admin' (lower case) and password is 'admin!'. Press enter after 
+entering each. If you make a mistake, you can try again.
+
+The first command to enter is 'initpassbank'. This sets up password
+files for later. This should automatically run after initial programming.
+There's no harm running it manually. 
+
+Next change the admin password. Type 'changepass' and press enter.
+You will be prompted with: User's Name. Type 'admin' (no quotes)
+and press enter. You will be prompted with: User's New Password. 
+type it in and press enter:
+
+admin Ready> changepass
+Users Name: admin
+User's New Password: newAdminPassword
+admin Ready>
+
+Make sure you save your new admin password.
+NOTE: Both usernames and passwords can have a maximum of 20 chars.
+They can be upper case, lower case, numbers and punctuation.
+
+Next, create a motd (Message of the Day) file. This can be blank
+for now. Type 'motd' and press enter. Either type in a few lines
+or just press the enter key. The last line will have a period followed
+by a lower case x. This tells the editor that your done adding text.
+Example:
+
+admin Ready> motd
+Enter message, type .x on empty line to stop entry:
+> (press the enter key)
+> .x
+admin Ready>
+
+Next we will add some users to the system. Type 'adduser'.
+You will be prompted for a user name. User names can be any
+combinations of upper and lower case letters, numbers and punctuation,
+maximum of 20 characters.
+Next you will prompted for a password. Save rules apply for the password.
+
+The default serial port settings for the uart are 8N1 at 9600 baud.
+The uart serial port is the normal connection point between Pico BBS 
+and the users. This can be a packet radio tnc, the serial port for LoRa,
+an ethernet to serial adapter, another computer, whatever.
+
+At this time you can connect the uart serial port and your device. Your 
+BBS is operational!
+
+
+
+##############################
+### Detailed Initial Setup ###
+##############################
+Once you are connected to the Pico vias the USB port you will 
+get a start up message from the BBS:
+
+--- Enter Current Local Date/Time ---
+Enter Year (e.g. 2026):
+
+Enter the year (4 digits) and press enter. You will see a prompt
+asking for the month:
+
+Enter Month (1-12):
+Enter the 2 digit month and press enter. You will see a prompt
+asking for the day of the month:
+
+Enter Day (1-31):
+Enter the 2 digit day of the month and press enter. You will see a prompt
+asking for the hour (24 hour time): 
+
+Enter Hour (0-23):
+Enter the 2 digit hour and press enter. You will see a prompt
+for the minutes:
+
+Enter Minute (0-59):
+Enter the 2 digit minutes and press enter.
+
+This sets the internal clock which is accurate to a few seconds a month.
+Setting the clock is done at every power on. The clock is used 
+in the messaging portion of the BBS.
+
+After pressing enter at the minutes, the screen clears and the BBS 
+sends it's sign on message over both the USB serial port (the one you
+are currently connected to) and the serial port:
+
+PICO BBS ver 0.4
+Current Date/Time: -001-12-24 15:01:00
+### NOTE! ###
+Be sure to enable Local Echo on
+your terminal program!
+
+User Name:
+
+When first starting, there is only 1 user name: admin
+type 'admin' and press enter. You will see a prompt for password.
+Type 'admin!' and press enter.
+
+NOTE: before going live YOU WILL NEED to change the admin password.
+The command is 'changepass'. You will be asked for the user name (admin)
+and the new password. BE SURE TO SAVE THE PASSWORD YOU ENTER!
+
+If you forget the password you entered, you can not recover it. You
+will need to reflash the Pico and start over.
+
+The only difference between the user admin and every other user is
+that admin has a few more commands compared to regular users. Those
+commands will be discussed later.
+
+All messages and commands on the USB serial port are mirrored 
+on the uart serial port. You can have the uart serial port connected
+and working and see the interaction via the USB serial port.
+
+Since the usage instructions are in the file pico_bbs.readme they
+won't be duplicated here. Please reference that document for general
+usage.
+
+The first time the BBS is run after flashing the Pico, the password
+bank (the data structure that holds user names and passwords) will
+be initialized. This takes less than a second. If you want to re-initialize
+this structure type in 'initpassbank'. This clears existing users and
+resets the admin password. Any users directories will NOT be affected.
+
+
+##########################
+### BBS Administration ###
+##########################
+Typing help or help long while logged in as user admin will bring
+up additional commands available only to the admin user. These are:
+
+dir
+dirl
+motd
+mkdir [directory name]
+delete [directory/filename]
+mtu [value]
+initpassbank
+showusers
+adduser
+changepass 
+hash
+
+To store files, messages and the motd file (Message of the Day) and
+other system files as needed, you will need to have an SD card
+installed and connected to the Pico (see schematic for pin numbers).
+
+The sd card can be as small as 4 gb (if you can find one that size) up
+to the file size supported by 3rd party drivers:
+https://https://github.com/carlk3/no-OS-FatFS-SD-SDIO-SPI-RPi-Pico
+
+I've only tested Pico BBS on 32GB Lexar microSDHC UHS-1 cards.
+There are currently 2 directorys needed: system (currently unused) 
+and files. The files directory holds all the uploaded files as well 
+as the files available for downloading.
+
+Each user has their own directory. The directory name is the user name.
+These are created when the adduser command is run. All messages are 
+stored in the users directory. The user can view messages addressed to
+him via the 'list' command. There is no mechinism for the user to view 
+other directories except the files directory (using the 'files' command).
+
+The users name and hash of a password are stored in the Pico's flash memory.
+Plaintext passwords are not saved anywhere. Instead a hash is made of
+the password when the user logs in and that hash is compared to the
+saved password hash when the user is created. The structure holding the 
+user names and password hash is encrypted.
+
+The files directory holds all uploaded and saved files. Users can upload
+files to the files directory and download files from this directory.
+File size is only limited by the size of the SD card and link speed.
+Users can view files with the 'files' command.
+
+The admin can delete files using the 'delete' command. When deleting a 
+file in a subdirectory prepend the directory name to the file: 
+files/prog1.bas for example. There are no wildcard characters (*.* does NOT
+work). If the admin needs to delete messages from a user the format is:
+delete username/user_xxxxnnnn
+
+When deleting a directory, the directory must first be empty.
+
+If the admin needs to add a directory, use the 'mkdir' command:
+mkdir newdirname
+
+To view a list of users in the system use the 'showusers' command:
+
+admin Ready> showusers
+admin                |  daa35e4f1a0e43de....
+kurt                 |  3b6f68916865acbb....
+fred                 |  d0cfc2e5319b82cd....
+all                  |  5ef5ef0364b6939c....
+admin Ready>
+
+User names are on the left, password hashes (the first few bytes of the 32 byte hash)
+on the right. The hash is one-way - passwords cannot be derived from the hash.
+
+To change a users password use the 'changepass' command: 
+admin Ready> changepass
+Users Name: kurt
+User's New Password: fred
+admin Ready>
+
+To verify, type 'bye' to log out, and log back in as the user.
+
+When users log into the BBS a file called motd is displayed. This is 
+the Message of the Day. Usually used to inform users of changes to the system.
+To change this file you can either pull the SD card and copy a file from
+your computer onto the SD card called motd. Or, as admin, type 'motd' to
+bring up the editor, then create a message. The on-screen instructions will 
+guide you.
+
+
+
+
+
+ 
+
+
+
